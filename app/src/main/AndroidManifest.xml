@@ -11,16 +11,100 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.StockGuard_AI">
+
+        <!-- Splash Activity (Launcher) -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:name=".activities.SplashActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Auth & Role Activities -->
+        <activity
+            android:name=".activities.RoleSelectActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activities.SignupActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Shopkeeper Activities -->
+        <activity
+            android:name=".activities.shopkeeper.ShopkeeperDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.shopkeeper.ManageProductsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.shopkeeper.AddEditProductActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.shopkeeper.IncomingOrdersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.shopkeeper.OrderDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.shopkeeper.ShopProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.shopkeeper.AiInsightsActivity"
+            android:exported="false" />
+
+        <!-- Customer Activities -->
+        <activity
+            android:name=".activities.customer.CustomerHomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.customer.ShopListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.customer.ProductListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.customer.ProductDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.customer.CartActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.customer.MyOrdersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.customer.OrderTrackingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.customer.AiShoppingAssistantActivity"
+            android:exported="false" />
+
+        <!-- Main Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>
