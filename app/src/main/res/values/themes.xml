@@ -1,10 +1,54 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme forced to Light mode. -->
+    <!-- Base application theme. -->
     <style name="Base.Theme.StockGuard_AI" parent="Theme.Material3.Light.NoActionBar">
-        <!-- Customize your light theme here. -->
         <item name="colorPrimary">@color/primary</item>
-        <item name="colorSecondary">@color/accent</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
     <style name="Theme.StockGuard_AI" parent="Base.Theme.StockGuard_AI" />
+
+    <!-- Pill Button Style -->
+    <style name="Widget.StockGuard.Button" parent="Widget.Material3.Button">
+        <item name="android:height">56dp</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:backgroundTint">@color/primary</item>
+    </style>
+
+    <!-- Outlined Button Style -->
+    <style name="Widget.StockGuard.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:height">56dp</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="strokeColor">@color/primary</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+
+    <!-- Outlined Input Style -->
+    <style name="Widget.StockGuard.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">@color/primary</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="hintTextColor">@color/primary</item>
+    </style>
+
+    <!-- Modern Card Style -->
+    <style name="Widget.StockGuard.Card" parent="CardView">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
 </resources>

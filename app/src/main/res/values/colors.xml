@@ -1,22 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#FF6B35</color>
+    <color name="primary_dark">#E55A24</color>
+    <color name="primary_light">#FFEDE8</color>
 
-    <color name="primary">#1E88E5</color>
-    <color name="primary_dark">#1565C0</color>
-    <color name="primary_light">#E3F2FD</color>
-    <color name="accent">#00ACC1</color>
-    <color name="background">#F8F9FA</color>
+    <color name="secondary">#2A9D8F</color>
+    <color name="secondary_dark">#217A6F</color>
+    <color name="secondary_light">#E0F2F1</color>
+
+    <color name="accent">#2A9D8F</color>
+
+    <color name="background">#FAFAFA</color>
     <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F0F2F5</color>
 
-    <color name="status_pending">#FF9800</color>
-    <color name="status_accepted">#2196F3</color>
-    <color name="status_ready">#9C27B0</color>
-    <color name="status_completed">#4CAF50</color>
-    <color name="status_cancelled">#F44336</color>
-
-    <color name="text_primary">#212121</color>
+    <color name="text_primary">#1A1A1A</color>
     <color name="text_secondary">#757575</color>
+    <color name="text_hint">#9E9E9E</color>
+
+    <color name="error">#D62828</color>
+    <color name="success">#2A9D8F</color>
+    <color name="warning">#F4A261</color>
+
+    <!-- Status colors -->
+    <color name="status_pending">#F4A261</color>
+    <color name="status_accepted">#2A9D8F</color>
+    <color name="status_ready">#457B9D</color>
+    <color name="status_completed">#2A9D8F</color>
+    <color name="status_cancelled">#D62828</color>
+
     <color name="divider">#E0E0E0</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
 </resources>
