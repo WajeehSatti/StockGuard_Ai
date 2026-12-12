@@ -49,7 +49,7 @@
             android:textColor="@color/text_secondary"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvProductName"
-            tools:text="$49.99 each" />
+            tools:text="PKR 49.99 each" />
 
         <LinearLayout
             android:id="@+id/layoutQuantity"
@@ -111,7 +111,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/layoutQuantity"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/layoutQuantity"
-            tools:text="Subtotal: $99.98" />
+            tools:text="Subtotal: PKR 99.98" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

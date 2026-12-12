@@ -38,7 +38,7 @@
             android:textColor="@color/primary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="$99.99" />
+            tools:text="PKR 99.99" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipCategory"

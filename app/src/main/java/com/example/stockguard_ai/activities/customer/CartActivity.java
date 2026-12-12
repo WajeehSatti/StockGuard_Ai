@@ -118,7 +118,7 @@ public class CartActivity extends AppCompatActivity {
 
     private void updateCartSummary() {
         double total = cartManager.getTotalAmount();
-        binding.tvCartTotal.setText(String.format(Locale.US, "$%.2f", total));
+        binding.tvCartTotal.setText(String.format(Locale.US, "PKR %.2f", total));
     }
 
     @Override

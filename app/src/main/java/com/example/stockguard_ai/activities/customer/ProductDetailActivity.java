@@ -43,7 +43,7 @@ public class ProductDetailActivity extends AppCompatActivity {
         product = firestoreManager.getProductById(productId);
         if (product != null) {
             binding.tvProductName.setText(product.getName());
-            binding.tvPrice.setText(String.format(Locale.US, "$%.2f", product.getPrice()));
+            binding.tvPrice.setText(String.format(Locale.US, "PKR %.2f", product.getPrice()));
             binding.tvDescription.setText(product.getDescription());
             if (product.getCategory() != null && !product.getCategory().isEmpty()) {
                 binding.chipCategory.setText(product.getCategory());

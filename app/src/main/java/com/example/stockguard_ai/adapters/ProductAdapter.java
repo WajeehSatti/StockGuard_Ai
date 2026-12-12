@@ -99,7 +99,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
 
         void bind(Product product) {
             binding.tvProductName.setText(product.getName());
-            binding.tvProductPrice.setText(String.format(Locale.US, "$%.2f", product.getPrice()));
+            binding.tvProductPrice.setText(String.format(Locale.US, "PKR %.2f", product.getPrice()));
 
             if (product.getCategory() != null && !product.getCategory().isEmpty()) {
                 binding.chipCategory.setText(product.getCategory());

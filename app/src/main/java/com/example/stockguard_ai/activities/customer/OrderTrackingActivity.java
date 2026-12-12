@@ -44,7 +44,7 @@ public class OrderTrackingActivity extends AppCompatActivity {
 
         binding.tvOrderId.setText(String.format("Order #%s", order.getId()));
         binding.tvShopName.setText("Shop: " + order.getShopName());
-        binding.tvTotal.setText(String.format(Locale.US, "$%.2f", order.getTotalAmount()));
+        binding.tvTotal.setText(String.format(Locale.US, "PKR %.2f", order.getTotalAmount()));
 
         String status = order.getStatus() != null ? order.getStatus().toUpperCase() : "PENDING";
         binding.chipStatus.setText(status);
@@ -74,7 +74,7 @@ public class OrderTrackingActivity extends AppCompatActivity {
         if (order.getItems() != null) {
             for (OrderItem item : order.getItems()) {
                 TextView tv = new TextView(this);
-                tv.setText(String.format(Locale.US, "• %s x%d @ $%.2f = $%.2f",
+                tv.setText(String.format(Locale.US, "• %s x%d @ PKR %.2f = PKR %.2f",
                         item.getProductName(), item.getQuantity(), item.getPricePerUnit(), item.getTotalPrice()));
                 tv.setTextSize(14f);
                 tv.setTextColor(ContextCompat.getColor(this, R.color.text_primary));

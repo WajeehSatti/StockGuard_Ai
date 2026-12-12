@@ -60,19 +60,19 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
             finish();
         });
 
-        binding.btnManageProducts.setOnClickListener(v -> {
+        binding.actionProducts.setOnClickListener(v -> {
             startActivity(new Intent(this, ManageProductsActivity.class));
         });
 
-        binding.btnIncomingOrders.setOnClickListener(v -> {
+        binding.actionOrders.setOnClickListener(v -> {
             startActivity(new Intent(this, IncomingOrdersActivity.class));
         });
 
-        binding.btnShopProfile.setOnClickListener(v -> {
+        binding.cardShopProfile.setOnClickListener(v -> {
             startActivity(new Intent(this, ShopProfileActivity.class));
         });
 
-        binding.btnAiInsights.setOnClickListener(v -> {
+        binding.actionAi.setOnClickListener(v -> {
             startActivity(new Intent(this, AiInsightsActivity.class));
         });
 
@@ -133,7 +133,7 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
         }
 
         binding.tvStatOrders.setText(String.valueOf(activeOrders));
-        binding.tvStatSales.setText(String.format(Locale.US, "$%.2f", totalSales));
+        binding.tvStatSales.setText(String.format(Locale.US, "PKR %.2f", totalSales));
 
         orderAdapter.setOrders(orders);
     }

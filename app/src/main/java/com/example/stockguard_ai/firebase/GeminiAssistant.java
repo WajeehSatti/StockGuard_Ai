@@ -86,7 +86,7 @@ public class GeminiAssistant {
         sb.append("\n📊 Catalog Summary:\n");
         sb.append("• Total Products: ").append(products.size()).append("\n");
         sb.append("• Total Units in Stock: ").append(totalStock).append("\n");
-        sb.append(String.format(Locale.US, "• Total Inventory Valuation: $%.2f\n", totalValuation));
+        sb.append(String.format(Locale.US, "• Total Inventory Valuation: PKR %.2f\n", totalValuation));
         sb.append("• Demand Forecast: High demand expected for Electronics and Grocery categories this week.");
 
         return sb.toString();
@@ -121,7 +121,7 @@ public class GeminiAssistant {
 
                 count++;
                 matches.append("• ").append(p.getName())
-                        .append(" - $").append(String.format("%.2f", p.getPrice()))
+                        .append(" - PKR ").append(String.format("%.2f", p.getPrice()))
                         .append(" (In Stock: ").append(p.availableQuantity()).append(")\n");
             }
         }
@@ -139,7 +139,7 @@ public class GeminiAssistant {
             int limit = 0;
             for (Product p : allProducts) {
                 if (limit >= 3) break;
-                response.append("• ").append(p.getName()).append(" ($").append(String.format("%.2f", p.getPrice())).append(")\n");
+                response.append("• ").append(p.getName()).append(" (PKR ").append(String.format("%.2f", p.getPrice())).append(")\n");
                 limit++;
             }
         }

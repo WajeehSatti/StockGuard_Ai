@@ -74,7 +74,7 @@
             android:textColor="@color/primary"
             app:layout_constraintBottom_toBottomOf="@+id/tvOrderDate"
             app:layout_constraintEnd_toEndOf="parent"
-            tools:text="$149.50" />
+            tools:text="PKR 149.50" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStatusAction"

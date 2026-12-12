@@ -70,9 +70,9 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
 
         void bind(OrderItem item) {
             binding.tvProductName.setText(item.getProductName());
-            binding.tvProductPrice.setText(String.format(Locale.US, "$%.2f each", item.getPricePerUnit()));
+            binding.tvProductPrice.setText(String.format(Locale.US, "PKR %.2f each", item.getPricePerUnit()));
             binding.tvQuantity.setText(String.valueOf(item.getQuantity()));
-            binding.tvSubtotal.setText(String.format(Locale.US, "Subtotal: $%.2f", item.getTotalPrice()));
+            binding.tvSubtotal.setText(String.format(Locale.US, "Subtotal: PKR %.2f", item.getTotalPrice()));
 
             binding.btnIncrease.setOnClickListener(v -> {
                 if (cartChangeListener != null) {

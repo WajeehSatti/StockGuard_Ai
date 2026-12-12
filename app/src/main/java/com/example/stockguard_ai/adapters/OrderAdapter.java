@@ -90,7 +90,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
             }
             binding.tvCustomerOrShopName.setText(subtitle);
 
-            binding.tvTotalPrice.setText(String.format(Locale.US, "$%.2f", order.getTotalAmount()));
+            binding.tvTotalPrice.setText(String.format(Locale.US, "PKR %.2f", order.getTotalAmount()));
 
             String formattedDate = DateFormat.format("MMM dd, yyyy HH:mm", new Date(order.getTimestamp())).toString();
             binding.tvOrderDate.setText(formattedDate);

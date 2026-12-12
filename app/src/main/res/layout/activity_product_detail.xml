@@ -76,7 +76,7 @@
                     android:id="@+id/tvPrice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="$149.99"
+                    android:text="PKR 149.99"
                     android:textColor="@color/primary"
                     android:textSize="22sp"
                     android:textStyle="bold"

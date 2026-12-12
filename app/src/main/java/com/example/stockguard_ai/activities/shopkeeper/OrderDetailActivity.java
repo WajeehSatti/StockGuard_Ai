@@ -56,7 +56,7 @@ public class OrderDetailActivity extends AppCompatActivity {
 
         String formattedDate = DateFormat.format("MMM dd, yyyy HH:mm", new Date(currentOrder.getTimestamp())).toString();
         binding.tvDate.setText("Date: " + formattedDate);
-        binding.tvTotalAmount.setText(String.format(Locale.US, "$%.2f", currentOrder.getTotalAmount()));
+        binding.tvTotalAmount.setText(String.format(Locale.US, "PKR %.2f", currentOrder.getTotalAmount()));
 
         String status = currentOrder.getStatus() != null ? currentOrder.getStatus().toUpperCase() : "PENDING";
         binding.chipStatus.setText(status);
@@ -65,7 +65,7 @@ public class OrderDetailActivity extends AppCompatActivity {
         if (currentOrder.getItems() != null) {
             for (OrderItem item : currentOrder.getItems()) {
                 TextView tv = new TextView(this);
-                tv.setText(String.format(Locale.US, "• %s x%d @ $%.2f = $%.2f",
+                tv.setText(String.format(Locale.US, "• %s x%d @ PKR %.2f = PKR %.2f",
                         item.getProductName(), item.getQuantity(), item.getPricePerUnit(), item.getTotalPrice()));
                 tv.setTextSize(14f);
                 tv.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
