@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.stockguard_ai.activities.RoleSelectActivity;
@@ -60,15 +61,15 @@ public class CustomerHomeActivity extends AppCompatActivity {
             finish();
         });
 
-        binding.btnCart.setOnClickListener(v -> {
+        binding.actionCart.setOnClickListener(v -> {
             startActivity(new Intent(this, CartActivity.class));
         });
 
-        binding.btnBrowseShops.setOnClickListener(v -> {
+        binding.actionShops.setOnClickListener(v -> {
             startActivity(new Intent(this, ShopListActivity.class));
         });
 
-        binding.btnMyOrders.setOnClickListener(v -> {
+        binding.actionOrders.setOnClickListener(v -> {
             startActivity(new Intent(this, MyOrdersActivity.class));
         });
 
@@ -98,7 +99,8 @@ public class CustomerHomeActivity extends AppCompatActivity {
             Toast.makeText(this, "Added to cart", Toast.LENGTH_SHORT).show();
         });
 
-        binding.rvProducts.setLayoutManager(new LinearLayoutManager(this));
+        // 2-Column Grid Layout for Products (Rows & Columns)
+        binding.rvProducts.setLayoutManager(new GridLayoutManager(this, 2));
         binding.rvProducts.setAdapter(productAdapter);
     }
 

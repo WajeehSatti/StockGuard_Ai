@@ -132,23 +132,32 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                 }
             });
 
-            binding.btnEdit.setOnClickListener(v -> {
-                if (editListener != null) {
-                    editListener.onEditProduct(product);
-                }
-            });
+            if (editListener != null) {
+                binding.btnEdit.setVisibility(View.VISIBLE);
+                binding.btnEdit.setOnClickListener(v -> editListener.onEditProduct(product));
+            } else {
+                binding.btnEdit.setVisibility(View.GONE);
+            }
 
-            binding.btnDelete.setOnClickListener(v -> {
-                if (deleteListener != null) {
-                    deleteListener.onDeleteProduct(product);
-                }
-            });
+            if (deleteListener != null) {
+                binding.btnDelete.setVisibility(View.VISIBLE);
+                binding.btnDelete.setOnClickListener(v -> deleteListener.onDeleteProduct(product));
+            } else {
+                binding.btnDelete.setVisibility(View.GONE);
+            }
 
-            binding.btnAddToCart.setOnClickListener(v -> {
-                if (addToCartListener != null) {
-                    addToCartListener.onAddToCart(product);
-                }
-            });
+            if (editListener == null && deleteListener == null) {
+                binding.dividerAction.setVisibility(View.GONE);
+            } else {
+                binding.dividerAction.setVisibility(View.VISIBLE);
+            }
+
+            if (addToCartListener != null) {
+                binding.btnAddToCart.setVisibility(View.VISIBLE);
+                binding.btnAddToCart.setOnClickListener(v -> addToCartListener.onAddToCart(product));
+            } else {
+                binding.btnAddToCart.setVisibility(View.GONE);
+            }
         }
     }
 }

@@ -5,123 +5,135 @@
     android:id="@+id/cardProduct"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="8dp"
-    android:layout_marginVertical="6dp"
-    app:cardCornerRadius="12dp"
+    android:layout_margin="6dp"
+    app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
-    app:strokeWidth="1dp"
-    app:strokeColor="@color/divider">
+    app:strokeWidth="0dp"
+    app:cardBackgroundColor="@color/surface">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:orientation="vertical"
+        android:padding="12dp">
 
+        <!-- Product Image Thumbnail -->
+        <ImageView
+            android:id="@+id/ivProductThumb"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:scaleType="centerCrop"
+            android:background="@color/surface_variant"
+            android:src="@drawable/ic_inventory"
+            app:tint="@color/text_secondary"
+            android:layout_marginBottom="8dp"
+            android:contentDescription="Product Image" />
+
+        <!-- Product Name -->
         <TextView
             android:id="@+id/tvProductName"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="18sp"
+            android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="@color/text_primary"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/tvProductPrice"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Wireless Headphones" />
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:layout_marginBottom="4dp"
+            tools:text="Wireless Noise-Canceling Headphones" />
 
+        <!-- Price -->
         <TextView
             android:id="@+id/tvProductPrice"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@color/primary"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="PKR 99.99" />
+            android:layout_marginBottom="8dp"
+            tools:text="PKR 149.99" />
+
+        <!-- Stock & Status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvAvailableStock"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                tools:text="Stock: 25" />
+
+            <TextView
+                android:id="@+id/tvStockStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_user_bubble"
+                tools:text="In Stock" />
+        </LinearLayout>
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textSize="12sp"
-            app:chipMinHeight="28dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvProductName"
+            android:visibility="gone"
             tools:text="Electronics" />
-
-        <TextView
-            android:id="@+id/tvAvailableStock"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:textSize="13sp"
-            android:textColor="@color/text_secondary"
-            app:layout_constraintBottom_toBottomOf="@+id/chipCategory"
-            app:layout_constraintStart_toEndOf="@+id/chipCategory"
-            app:layout_constraintTop_toTopOf="@+id/chipCategory"
-            tools:text="Stock: 15" />
-
-        <TextView
-            android:id="@+id/tvStockStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
-            android:textColor="@color/white"
-            android:background="@drawable/bg_user_bubble"
-            app:layout_constraintBottom_toBottomOf="@+id/chipCategory"
-            app:layout_constraintStart_toEndOf="@+id/tvAvailableStock"
-            app:layout_constraintTop_toTopOf="@+id/chipCategory"
-            tools:text="In Stock" />
 
         <View
             android:id="@+id/dividerAction"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="12dp"
             android:background="@color/divider"
-            app:layout_constraintTop_toBottomOf="@+id/chipCategory" />
+            android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnEdit"
-            style="@style/Widget.Material3.Button.IconButton.Outlined"
-            android:layout_width="wrap_content"
+        <!-- Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:icon="@drawable/ic_edit"
-            app:iconTint="@color/primary"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dividerAction"
-            tools:ignore="SpeakableTextPresentCheck" />
+            android:orientation="horizontal"
+            android:gravity="center">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDelete"
-            style="@style/Widget.Material3.Button.IconButton.Outlined"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            app:icon="@drawable/ic_delete"
-            app:iconTint="@color/status_cancelled"
-            app:layout_constraintStart_toEndOf="@+id/btnEdit"
-            app:layout_constraintTop_toTopOf="@+id/btnEdit"
-            tools:ignore="SpeakableTextPresentCheck" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEdit"
+                style="@style/Widget.Material3.Button.IconButton.Outlined"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                app:icon="@drawable/ic_edit"
+                app:iconTint="@color/primary"
+                tools:ignore="SpeakableTextPresentCheck" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddToCart"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Add to Cart"
-            app:icon="@drawable/ic_add_cart"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/btnEdit"
-            app:layout_constraintBottom_toBottomOf="@+id/btnEdit" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                style="@style/Widget.Material3.Button.IconButton.Outlined"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                app:icon="@drawable/ic_delete"
+                app:iconTint="@color/status_cancelled"
+                tools:ignore="SpeakableTextPresentCheck" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddToCart"
+                style="@style/Widget.StockGuard.Button"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:text="Add"
+                android:textSize="12sp"
+                app:icon="@drawable/ic_add_cart"
+                app:iconSize="16dp" />
+        </LinearLayout>
+
+    </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

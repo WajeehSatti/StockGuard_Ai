@@ -1,8 +1,14 @@
 package com.example.stockguard_ai.activities.shopkeeper;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
+import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.stockguard_ai.databinding.ActivityAddEditProductBinding;
@@ -21,6 +27,22 @@ public class AddEditProductActivity extends AppCompatActivity {
     private SessionManager sessionManager;
     private String productId;
     private Product existingProduct;
+    private String selectedImageUrl = "https://via.placeholder.com/150";
+
+    private final ActivityResultLauncher<Intent> imagePickerLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    Uri imageUri = result.getData().getData();
+                    if (imageUri != null) {
+                        selectedImageUrl = imageUri.toString();
+                        binding.ivProductImage.setImageURI(imageUri);
+                        binding.ivProductImage.setVisibility(View.VISIBLE);
+                        binding.layoutUploadPlaceholder.setVisibility(View.GONE);
+                    }
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,11 +79,28 @@ public class AddEditProductActivity extends AppCompatActivity {
                 binding.etStock.setText(String.valueOf(existingProduct.getStockQuantity()));
                 binding.etDescription.setText(existingProduct.getDescription());
                 binding.switchPublished.setChecked(existingProduct.isPublished());
+
+                if (existingProduct.getImageUrl() != null && !existingProduct.getImageUrl().isEmpty() && !existingProduct.getImageUrl().startsWith("http")) {
+                    selectedImageUrl = existingProduct.getImageUrl();
+                    try {
+                        binding.ivProductImage.setImageURI(Uri.parse(selectedImageUrl));
+                        binding.ivProductImage.setVisibility(View.VISIBLE);
+                        binding.layoutUploadPlaceholder.setVisibility(View.GONE);
+                    } catch (Exception e) {
+                        // Fallback if URI parse fails
+                    }
+                }
             }
         }
     }
 
     private void setupListeners() {
+        binding.cardImageUpload.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_PICK);
+            intent.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
+            imagePickerLauncher.launch(intent);
+        });
+
         binding.btnSaveProduct.setOnClickListener(v -> {
             String name = binding.etProductName.getText() != null ? binding.etProductName.getText().toString().trim() : "";
             String category = binding.etCategory.getText() != null ? binding.etCategory.getText().toString().trim() : "";
@@ -95,6 +134,7 @@ public class AddEditProductActivity extends AppCompatActivity {
                 existingProduct.setStockQuantity(stock);
                 existingProduct.setDescription(description);
                 existingProduct.setPublished(isPublished);
+                existingProduct.setImageUrl(selectedImageUrl);
 
                 firestoreManager.saveProduct(existingProduct);
                 if (stockDiff != 0) {
@@ -120,7 +160,7 @@ public class AddEditProductActivity extends AppCompatActivity {
                         stock,
                         0,
                         category,
-                        "https://via.placeholder.com/150",
+                        selectedImageUrl,
                         isPublished
                 );
                 firestoreManager.saveProduct(newProduct);

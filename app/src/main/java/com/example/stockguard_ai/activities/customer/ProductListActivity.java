@@ -7,7 +7,7 @@ import android.text.TextWatcher;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.example.stockguard_ai.adapters.ProductAdapter;
 import com.example.stockguard_ai.databinding.ActivityProductListBinding;
@@ -63,7 +63,7 @@ public class ProductListActivity extends AppCompatActivity {
             Toast.makeText(this, "Added to cart", Toast.LENGTH_SHORT).show();
         });
 
-        binding.rvProducts.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvProducts.setLayoutManager(new GridLayoutManager(this, 2));
         binding.rvProducts.setAdapter(productAdapter);
     }
 
