@@ -19,7 +19,6 @@ import com.example.stockguard_ai.models.Shop;
 import com.example.stockguard_ai.utils.CartManager;
 import com.example.stockguard_ai.utils.SessionManager;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class CustomerHomeActivity extends AppCompatActivity {
@@ -103,6 +102,12 @@ public class CustomerHomeActivity extends AppCompatActivity {
         // 2-Column Grid Layout for Products (Rows & Columns)
         binding.rvProducts.setLayoutManager(new GridLayoutManager(this, 2));
         binding.rvProducts.setAdapter(productAdapter);
+
+        binding.btnViewMoreProducts.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ProductListActivity.class);
+            intent.putExtra("shop_name", "All Products");
+            startActivity(intent);
+        });
     }
 
     private void loadData() {
@@ -110,12 +115,6 @@ public class CustomerHomeActivity extends AppCompatActivity {
         shopAdapter.setShops(shops);
 
         List<Product> allProducts = firestoreManager.getProducts();
-        List<Product> publishedProducts = new ArrayList<>();
-        for (Product p : allProducts) {
-            if (p.isPublished()) {
-                publishedProducts.add(p);
-            }
-        }
-        productAdapter.setProducts(publishedProducts);
+        productAdapter.setProducts(allProducts);
     }
 }

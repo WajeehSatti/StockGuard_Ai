@@ -89,19 +89,12 @@ public class ProductListActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
-        List<Product> rawList;
         if (shopId != null) {
-            rawList = firestoreManager.getProductsByShop(shopId);
+            productList = firestoreManager.getProductsByShop(shopId);
         } else {
-            rawList = firestoreManager.getProducts();
+            productList = firestoreManager.getProducts();
         }
 
-        productList = new ArrayList<>();
-        for (Product p : rawList) {
-            if (p.isPublished()) {
-                productList.add(p);
-            }
-        }
         productAdapter.setProducts(productList);
     }
 

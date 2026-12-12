@@ -1,11 +1,13 @@
 package com.example.stockguard_ai.activities.customer;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.stockguard_ai.R;
 import com.example.stockguard_ai.databinding.ActivityProductDetailBinding;
 import com.example.stockguard_ai.firebase.FirestoreManager;
 import com.example.stockguard_ai.models.Product;
@@ -45,6 +47,21 @@ public class ProductDetailActivity extends AppCompatActivity {
             binding.tvProductName.setText(product.getName());
             binding.tvPrice.setText(String.format(Locale.US, "PKR %.2f", product.getPrice()));
             binding.tvDescription.setText(product.getDescription());
+
+            if (product.getImageUrl() != null && !product.getImageUrl().isEmpty()) {
+                if (product.getImageUrl().startsWith("content://") || product.getImageUrl().startsWith("file://")) {
+                    try {
+                        binding.ivHero.setImageURI(Uri.parse(product.getImageUrl()));
+                    } catch (Exception e) {
+                        binding.ivHero.setImageResource(R.drawable.ic_inventory);
+                    }
+                } else {
+                    binding.ivHero.setImageResource(getDrawableResId(product.getImageUrl()));
+                }
+            } else {
+                binding.ivHero.setImageResource(R.drawable.ic_inventory);
+            }
+
             if (product.getCategory() != null && !product.getCategory().isEmpty()) {
                 binding.chipCategory.setText(product.getCategory());
                 binding.chipCategory.setVisibility(View.VISIBLE);
@@ -71,5 +88,26 @@ public class ProductDetailActivity extends AppCompatActivity {
                 finish();
             }
         });
+    }
+
+    private int getDrawableResId(String imageName) {
+        if (imageName == null) return R.drawable.ic_inventory;
+        switch (imageName) {
+            case "wireless_headphones_with_anc": return R.drawable.wireless_headphones_with_anc;
+            case "smartfitnsswatch": return R.drawable.smartfitnsswatch;
+            case "organicfrshmilk": return R.drawable.organicfrshmilk;
+            case "whole_wheat_bread": return R.drawable.whole_wheat_bread;
+            case "basmati_rice": return R.drawable.basmati_rice;
+            case "led_smart_tv_32_inch": return R.drawable.led_smart_tv_32_inch;
+            case "stainless_steel_water_bottle": return R.drawable.stainless_steel_water_bottle;
+            case "casualcottontshirt": return R.drawable.casualcottontshirt;
+            case "wireless_gaming_mouse": return R.drawable.wireless_gaming_mouse;
+            case "portable_bluetooth_speaker": return R.drawable.portable_bluetooth_speaker;
+            case "extra_virgin_olive_oil": return R.drawable.extra_virgin_olive_oil;
+            case "organic_honey": return R.drawable.organic_honey;
+            case "nonstickfrypan": return R.drawable.nonstickfrypan;
+            case "running_sports_shoes": return R.drawable.running_sports_shoes;
+            default: return R.drawable.ic_inventory;
+        }
     }
 }

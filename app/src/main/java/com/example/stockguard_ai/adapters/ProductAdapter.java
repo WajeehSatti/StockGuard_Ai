@@ -110,7 +110,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                         binding.ivProductThumb.setImageResource(R.drawable.ic_inventory);
                     }
                 } else {
-                    binding.ivProductThumb.setImageResource(R.drawable.ic_inventory);
+                    binding.ivProductThumb.setImageResource(getDrawableResId(product.getImageUrl()));
                 }
             } else {
                 binding.ivProductThumb.setImageResource(R.drawable.ic_inventory);
@@ -173,6 +173,27 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             } else {
                 binding.btnAddToCart.setVisibility(View.GONE);
             }
+        }
+    }
+
+    private int getDrawableResId(String imageName) {
+        if (imageName == null) return R.drawable.ic_inventory;
+        switch (imageName) {
+            case "wireless_headphones_with_anc": return R.drawable.wireless_headphones_with_anc;
+            case "smartfitnsswatch": return R.drawable.smartfitnsswatch;
+            case "organicfrshmilk": return R.drawable.organicfrshmilk;
+            case "whole_wheat_bread": return R.drawable.whole_wheat_bread;
+            case "basmati_rice": return R.drawable.basmati_rice;
+            case "led_smart_tv_32_inch": return R.drawable.led_smart_tv_32_inch;
+            case "stainless_steel_water_bottle": return R.drawable.stainless_steel_water_bottle;
+            case "casualcottontshirt": return R.drawable.casualcottontshirt;
+            case "wireless_gaming_mouse": return R.drawable.wireless_gaming_mouse;
+            case "portable_bluetooth_speaker": return R.drawable.portable_bluetooth_speaker;
+            case "extra_virgin_olive_oil": return R.drawable.extra_virgin_olive_oil;
+            case "organic_honey": return R.drawable.organic_honey;
+            case "nonstickfrypan": return R.drawable.nonstickfrypan;
+            case "running_sports_shoes": return R.drawable.running_sports_shoes;
+            default: return R.drawable.ic_inventory;
         }
     }
 }
