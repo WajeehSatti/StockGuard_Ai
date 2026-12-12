@@ -88,6 +88,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".activities.customer.CheckoutActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".activities.customer.MyOrdersActivity"
             android:exported="false" />
 

@@ -80,7 +80,7 @@
             style="@style/Widget.StockGuard.Button"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Place Pickup Order" />
+            android:text="Proceed to Checkout" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

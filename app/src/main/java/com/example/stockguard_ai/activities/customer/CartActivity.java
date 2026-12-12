@@ -9,13 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.stockguard_ai.adapters.CartAdapter;
 import com.example.stockguard_ai.databinding.ActivityCartBinding;
-import com.example.stockguard_ai.firebase.FirestoreManager;
-import com.example.stockguard_ai.models.Order;
 import com.example.stockguard_ai.models.OrderItem;
-import com.example.stockguard_ai.models.Shop;
 import com.example.stockguard_ai.utils.CartManager;
-import com.example.stockguard_ai.utils.Constants;
-import com.example.stockguard_ai.utils.SessionManager;
 
 import java.util.List;
 import java.util.Locale;
@@ -25,8 +20,6 @@ public class CartActivity extends AppCompatActivity {
 
     private ActivityCartBinding binding;
     private CartManager cartManager;
-    private FirestoreManager firestoreManager;
-    private SessionManager sessionManager;
     private CartAdapter cartAdapter;
 
     @Override
@@ -36,8 +29,6 @@ public class CartActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         cartManager = CartManager.getInstance();
-        firestoreManager = FirestoreManager.getInstance(this);
-        sessionManager = new SessionManager(this);
 
         setupToolbar();
         setupRecyclerView();
@@ -83,31 +74,8 @@ public class CartActivity extends AppCompatActivity {
                 return;
             }
 
-            String shopId = cartManager.getShopId();
-            Shop shop = firestoreManager.getShopById(shopId);
-            String shopName = shop != null ? shop.getName() : "Local Shop";
-
-            String orderId = "ord_" + UUID.randomUUID().toString().substring(0, 6);
-            Order newOrder = new Order(
-                    orderId,
-                    sessionManager.getUserId(),
-                    sessionManager.getUserName(),
-                    shopId,
-                    shopName,
-                    cartManager.getTotalAmount(),
-                    Constants.STATUS_PENDING,
-                    System.currentTimeMillis(),
-                    items
-            );
-
-            firestoreManager.saveOrder(newOrder);
-            cartManager.clearCart();
-            Toast.makeText(this, "Pickup order placed successfully!", Toast.LENGTH_LONG).show();
-
-            Intent intent = new Intent(this, MyOrdersActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            Intent intent = new Intent(this, CheckoutActivity.class);
             startActivity(intent);
-            finish();
         });
     }
 

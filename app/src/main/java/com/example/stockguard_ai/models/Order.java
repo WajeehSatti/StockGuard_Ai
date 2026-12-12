@@ -13,6 +13,7 @@ public class Order {
     private String status; // "PENDING", "ACCEPTED", "READY", "COMPLETED", "CANCELLED"
     private long timestamp;
     private List<OrderItem> items;
+    private String deliveryAddress;
 
     public Order() {
         this.items = new ArrayList<>();
@@ -101,5 +102,13 @@ public class Order {
 
     public void setItems(List<OrderItem> items) {
         this.items = items;
+    }
+
+    public String getDeliveryAddress() {
+        return deliveryAddress;
+    }
+
+    public void setDeliveryAddress(String deliveryAddress) {
+        this.deliveryAddress = deliveryAddress;
     }
 }
