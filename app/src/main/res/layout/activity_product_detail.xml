@@ -12,7 +12,6 @@
         android:layout_height="280dp"
         android:scaleType="centerCrop"
         android:src="@drawable/ic_inventory"
-        app:tint="@color/text_secondary"
         android:background="@color/surface_variant"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
