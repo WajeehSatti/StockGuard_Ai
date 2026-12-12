@@ -48,6 +48,26 @@ public class AuthManager {
                 existingUser.setRole(selectedRole);
                 firestoreManager.saveUser(existingUser);
             }
+
+            if (Constants.ROLE_SHOPKEEPER.equalsIgnoreCase(existingUser.getRole())) {
+                Shop shop = firestoreManager.getShopByOwnerId(existingUser.getId());
+                if (shop == null) {
+                    String shopId = "shop_" + UUID.randomUUID().toString().substring(0, 8);
+                    shop = new Shop(
+                            shopId,
+                            existingUser.getId(),
+                            existingUser.getName() + "'s Shop",
+                            "123 Main Street",
+                            existingUser.getPhone(),
+                            "Quality goods & excellent service",
+                            true
+                    );
+                    firestoreManager.saveShop(shop);
+                }
+                existingUser.setShopId(shop.getId());
+                firestoreManager.saveUser(existingUser);
+            }
+
             sessionManager.createSession(existingUser);
             if (callback != null) callback.onSuccess(existingUser);
             return;
@@ -56,9 +76,24 @@ public class AuthManager {
         // Mock auto-creation if user doesn't exist yet
         String role = (selectedRole != null && !selectedRole.isEmpty()) ? selectedRole :
                 (email.toLowerCase().contains("shop") ? Constants.ROLE_SHOPKEEPER : Constants.ROLE_CUSTOMER);
-        String shopId = role.equals(Constants.ROLE_SHOPKEEPER) ? "shop_101" : "";
+        
         String userId = "user_" + UUID.randomUUID().toString().substring(0, 8);
         String name = email.contains("@") ? email.substring(0, email.indexOf("@")) : "User";
+        String shopId = "";
+
+        if (Constants.ROLE_SHOPKEEPER.equalsIgnoreCase(role)) {
+            shopId = "shop_" + UUID.randomUUID().toString().substring(0, 8);
+            Shop newShop = new Shop(
+                    shopId,
+                    userId,
+                    name + "'s Shop",
+                    "123 Main Street",
+                    "1234567890",
+                    "Quality goods & excellent service",
+                    true
+            );
+            firestoreManager.saveShop(newShop);
+        }
 
         User newUser = new User(userId, name, email, "1234567890", role, shopId);
         firestoreManager.saveUser(newUser);

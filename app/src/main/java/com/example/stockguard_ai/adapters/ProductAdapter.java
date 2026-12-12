@@ -1,6 +1,7 @@
 package com.example.stockguard_ai.adapters;
 
 import android.content.Context;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -100,6 +101,20 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         void bind(Product product) {
             binding.tvProductName.setText(product.getName());
             binding.tvProductPrice.setText(String.format(Locale.US, "PKR %.2f", product.getPrice()));
+
+            if (product.getImageUrl() != null && !product.getImageUrl().isEmpty()) {
+                if (product.getImageUrl().startsWith("content://") || product.getImageUrl().startsWith("file://")) {
+                    try {
+                        binding.ivProductThumb.setImageURI(Uri.parse(product.getImageUrl()));
+                    } catch (Exception e) {
+                        binding.ivProductThumb.setImageResource(R.drawable.ic_inventory);
+                    }
+                } else {
+                    binding.ivProductThumb.setImageResource(R.drawable.ic_inventory);
+                }
+            } else {
+                binding.ivProductThumb.setImageResource(R.drawable.ic_inventory);
+            }
 
             if (product.getCategory() != null && !product.getCategory().isEmpty()) {
                 binding.chipCategory.setText(product.getCategory());

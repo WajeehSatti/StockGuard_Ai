@@ -104,6 +104,14 @@ public class FirestoreManager {
         return null;
     }
 
+    public Shop getShopByOwnerId(String ownerId) {
+        if (ownerId == null) return null;
+        for (Shop s : shops) {
+            if (s.getOwnerId().equals(ownerId)) return s;
+        }
+        return null;
+    }
+
     public void saveShop(Shop shop) {
         if (shop == null) return;
         for (int i = 0; i < shops.size(); i++) {
