@@ -1,19 +1,25 @@
 package com.example.stockguard_ai.firebase;
 
 import android.content.Context;
+import android.util.Log;
 
 import com.example.stockguard_ai.models.Shop;
 import com.example.stockguard_ai.models.User;
 import com.example.stockguard_ai.utils.Constants;
 import com.example.stockguard_ai.utils.SessionManager;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.UUID;
 
 public class AuthManager {
 
+    private static final String TAG = "AuthManager";
     private static AuthManager instance;
     private final SessionManager sessionManager;
     private final FirestoreManager firestoreManager;
+    private FirebaseAuth mAuth;
 
     public interface AuthCallback {
         void onSuccess(User user);
@@ -23,6 +29,11 @@ public class AuthManager {
     public AuthManager(Context context) {
         this.sessionManager = SessionManager.getInstance(context);
         this.firestoreManager = FirestoreManager.getInstance(context);
+        try {
+            this.mAuth = FirebaseAuth.getInstance();
+        } catch (Exception e) {
+            Log.e(TAG, "FirebaseAuth init error: " + e.getMessage());
+        }
     }
 
     public static synchronized AuthManager getInstance(Context context) {
@@ -42,11 +53,65 @@ public class AuthManager {
             return;
         }
 
-        User existingUser = firestoreManager.getUserByEmail(email.trim());
+        if (mAuth != null) {
+            mAuth.signInWithEmailAndPassword(email.trim(), password.trim())
+                    .addOnCompleteListener(task -> {
+                        if (task.isSuccessful() && task.getResult() != null && task.getResult().getUser() != null) {
+                            FirebaseUser fbUser = task.getResult().getUser();
+                            String uid = fbUser.getUid();
+
+                            // Directly query Firestore for the user document by UID
+                            try {
+                                FirebaseFirestore.getInstance().collection("users").document(uid).get()
+                                        .addOnSuccessListener(documentSnapshot -> {
+                                            User user = documentSnapshot.toObject(User.class);
+                                            if (user != null) {
+                                                if (Constants.ROLE_SHOPKEEPER.equalsIgnoreCase(user.getRole())) {
+                                                    Shop shop = firestoreManager.getShopByOwnerId(user.getId());
+                                                    if (shop == null) {
+                                                        String shopId = "shop_" + UUID.randomUUID().toString().substring(0, 8);
+                                                        shop = new Shop(
+                                                                shopId,
+                                                                user.getId(),
+                                                                user.getName() + "'s Shop",
+                                                                "123 Main Street",
+                                                                user.getPhone(),
+                                                                "Quality goods & excellent service",
+                                                                true
+                                                        );
+                                                        firestoreManager.saveShop(shop);
+                                                    }
+                                                    user.setShopId(shop.getId());
+                                                    firestoreManager.saveUser(user);
+                                                }
+                                                sessionManager.createSession(user);
+                                                if (callback != null) callback.onSuccess(user);
+                                            } else {
+                                                performLocalLogin(uid, email.trim(), selectedRole, callback);
+                                            }
+                                        })
+                                        .addOnFailureListener(e -> performLocalLogin(uid, email.trim(), selectedRole, callback));
+                            } catch (Exception e) {
+                                performLocalLogin(uid, email.trim(), selectedRole, callback);
+                            }
+                        } else {
+                            String errorMsg = task.getException() != null ? task.getException().getMessage() : "Invalid email or password";
+                            if (callback != null) callback.onFailure(errorMsg);
+                        }
+                    });
+        } else {
+            performLocalLogin(null, email.trim(), selectedRole, callback);
+        }
+    }
+
+    private void performLocalLogin(String firebaseUid, String email, String selectedRole, AuthCallback callback) {
+        User existingUser = firestoreManager.getUserByEmail(email);
         if (existingUser != null) {
-            if (selectedRole != null && !selectedRole.isEmpty()) {
-                existingUser.setRole(selectedRole);
-                firestoreManager.saveUser(existingUser);
+            if (existingUser.getRole() == null || existingUser.getRole().isEmpty()) {
+                existingUser.setRole(selectedRole != null && !selectedRole.isEmpty() ? selectedRole : Constants.ROLE_CUSTOMER);
+            }
+            if (firebaseUid != null) {
+                existingUser.setId(firebaseUid);
             }
 
             if (Constants.ROLE_SHOPKEEPER.equalsIgnoreCase(existingUser.getRole())) {
@@ -65,19 +130,19 @@ public class AuthManager {
                     firestoreManager.saveShop(shop);
                 }
                 existingUser.setShopId(shop.getId());
-                firestoreManager.saveUser(existingUser);
             }
 
+            firestoreManager.saveUser(existingUser);
             sessionManager.createSession(existingUser);
             if (callback != null) callback.onSuccess(existingUser);
             return;
         }
 
-        // Mock auto-creation if user doesn't exist yet
+        // Fallback user creation if not found anywhere
         String role = (selectedRole != null && !selectedRole.isEmpty()) ? selectedRole :
                 (email.toLowerCase().contains("shop") ? Constants.ROLE_SHOPKEEPER : Constants.ROLE_CUSTOMER);
-        
-        String userId = "user_" + UUID.randomUUID().toString().substring(0, 8);
+
+        String userId = firebaseUid != null ? firebaseUid : "user_" + UUID.randomUUID().toString().substring(0, 8);
         String name = email.contains("@") ? email.substring(0, email.indexOf("@")) : "User";
         String shopId = "";
 
@@ -116,13 +181,25 @@ public class AuthManager {
             return;
         }
 
-        User existingUser = firestoreManager.getUserByEmail(email.trim());
-        if (existingUser != null) {
-            if (callback != null) callback.onFailure("User with this email already exists");
-            return;
+        if (mAuth != null) {
+            mAuth.createUserWithEmailAndPassword(email.trim(), password.trim())
+                    .addOnCompleteListener(task -> {
+                        if (task.isSuccessful() && task.getResult() != null && task.getResult().getUser() != null) {
+                            String userId = task.getResult().getUser().getUid();
+                            completeSignup(userId, name, email.trim(), phone, role, shopName, shopAddress, callback);
+                        } else {
+                            String errorMsg = task.getException() != null ? task.getException().getMessage() : "Firebase Auth signup failed";
+                            if (callback != null) callback.onFailure(errorMsg);
+                        }
+                    });
+        } else {
+            String userId = "user_" + UUID.randomUUID().toString().substring(0, 8);
+            completeSignup(userId, name, email.trim(), phone, role, shopName, shopAddress, callback);
         }
+    }
 
-        String userId = "user_" + UUID.randomUUID().toString().substring(0, 8);
+    private void completeSignup(String userId, String name, String email, String phone,
+                                String role, String shopName, String shopAddress, AuthCallback callback) {
         String shopId = "";
 
         if (Constants.ROLE_SHOPKEEPER.equals(role)) {
@@ -149,6 +226,13 @@ public class AuthManager {
     }
 
     public void logout() {
+        if (mAuth != null) {
+            try {
+                mAuth.signOut();
+            } catch (Exception e) {
+                Log.e(TAG, "Error signing out from FirebaseAuth: " + e.getMessage());
+            }
+        }
         sessionManager.logout();
     }
 

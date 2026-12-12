@@ -50,7 +50,11 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
     }
 
     private void setupUI() {
-        binding.tvOwnerName.setText(sessionManager.getUserName());
+        String ownerName = sessionManager.getUserName();
+        if (ownerName == null || ownerName.isEmpty()) {
+            ownerName = "Shopkeeper";
+        }
+        binding.tvOwnerName.setText(ownerName);
         
         binding.btnLogout.setOnClickListener(v -> {
             authManager.logout();
@@ -107,7 +111,12 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
     private void loadDashboardData() {
         String shopId = sessionManager.getShopId();
         currentShop = firestoreManager.getShopById(shopId);
+        if (currentShop == null) {
+            currentShop = firestoreManager.getShopByOwnerId(sessionManager.getUserId());
+        }
+
         if (currentShop != null) {
+            sessionManager.setShopId(currentShop.getId());
             binding.tvShopName.setText(currentShop.getName());
             binding.switchShopStatus.setChecked(currentShop.isOpen());
             binding.switchShopStatus.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -115,12 +124,15 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
                 firestoreManager.updateShop(currentShop);
                 Toast.makeText(this, isChecked ? "Shop is now Open" : "Shop is now Closed", Toast.LENGTH_SHORT).show();
             });
+        } else {
+            binding.tvShopName.setText("My Shop");
         }
 
-        List<Product> products = firestoreManager.getProductsByShop(shopId);
+        String targetShopId = currentShop != null ? currentShop.getId() : shopId;
+        List<Product> products = firestoreManager.getProductsByShop(targetShopId);
         binding.tvStatProducts.setText(String.valueOf(products.size()));
 
-        List<Order> orders = firestoreManager.getOrdersByShop(shopId);
+        List<Order> orders = firestoreManager.getOrdersByShop(targetShopId);
         int activeOrders = 0;
         double totalSales = 0;
         for (Order o : orders) {

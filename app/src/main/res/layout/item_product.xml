@@ -25,7 +25,6 @@
             android:scaleType="centerCrop"
             android:background="@color/surface_variant"
             android:src="@drawable/ic_inventory"
-            app:tint="@color/text_secondary"
             android:layout_marginBottom="8dp"
             android:contentDescription="Product Image" />
 

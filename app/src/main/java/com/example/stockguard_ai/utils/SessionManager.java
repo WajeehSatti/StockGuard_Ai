@@ -32,7 +32,7 @@ public class SessionManager {
         editor.putString(Constants.KEY_USER_PHONE, user.getPhone());
         editor.putString(Constants.KEY_USER_ROLE, user.getRole());
         editor.putString(Constants.KEY_SHOP_ID, user.getShopId());
-        editor.apply();
+        editor.commit();
     }
 
     public boolean isLoggedIn() {
@@ -41,7 +41,7 @@ public class SessionManager {
 
     public void setLoggedIn(boolean isLoggedIn) {
         editor.putBoolean(Constants.KEY_IS_LOGGED_IN, isLoggedIn);
-        editor.apply();
+        editor.commit();
     }
 
     public String getUserId() {
@@ -50,7 +50,7 @@ public class SessionManager {
 
     public void setUserId(String userId) {
         editor.putString(Constants.KEY_USER_ID, userId);
-        editor.apply();
+        editor.commit();
     }
 
     public String getUserName() {
@@ -59,7 +59,7 @@ public class SessionManager {
 
     public void setUserName(String name) {
         editor.putString(Constants.KEY_USER_NAME, name);
-        editor.apply();
+        editor.commit();
     }
 
     public String getUserEmail() {
@@ -68,7 +68,7 @@ public class SessionManager {
 
     public void setUserEmail(String email) {
         editor.putString(Constants.KEY_USER_EMAIL, email);
-        editor.apply();
+        editor.commit();
     }
 
     public String getUserPhone() {
@@ -77,7 +77,7 @@ public class SessionManager {
 
     public void setUserPhone(String phone) {
         editor.putString(Constants.KEY_USER_PHONE, phone);
-        editor.apply();
+        editor.commit();
     }
 
     public String getUserRole() {
@@ -86,7 +86,7 @@ public class SessionManager {
 
     public void setUserRole(String role) {
         editor.putString(Constants.KEY_USER_ROLE, role);
-        editor.apply();
+        editor.commit();
     }
 
     public String getShopId() {
@@ -95,7 +95,7 @@ public class SessionManager {
 
     public void setShopId(String shopId) {
         editor.putString(Constants.KEY_SHOP_ID, shopId);
-        editor.apply();
+        editor.commit();
     }
 
     public User getCurrentUser() {
@@ -114,7 +114,7 @@ public class SessionManager {
 
     public void clearSession() {
         editor.clear();
-        editor.apply();
+        editor.commit();
     }
 
     public void logout() {

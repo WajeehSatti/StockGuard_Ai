@@ -19,6 +19,7 @@ import com.example.stockguard_ai.models.Shop;
 import com.example.stockguard_ai.utils.CartManager;
 import com.example.stockguard_ai.utils.SessionManager;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CustomerHomeActivity extends AppCompatActivity {
@@ -108,7 +109,13 @@ public class CustomerHomeActivity extends AppCompatActivity {
         List<Shop> shops = firestoreManager.getShops();
         shopAdapter.setShops(shops);
 
-        List<Product> products = firestoreManager.getProducts();
-        productAdapter.setProducts(products);
+        List<Product> allProducts = firestoreManager.getProducts();
+        List<Product> publishedProducts = new ArrayList<>();
+        for (Product p : allProducts) {
+            if (p.isPublished()) {
+                publishedProducts.add(p);
+            }
+        }
+        productAdapter.setProducts(publishedProducts);
     }
 }

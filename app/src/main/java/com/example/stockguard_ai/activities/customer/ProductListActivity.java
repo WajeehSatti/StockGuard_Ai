@@ -43,6 +43,12 @@ public class ProductListActivity extends AppCompatActivity {
         loadProducts();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadProducts();
+    }
+
     private void setupToolbar() {
         if (shopName != null && !shopName.isEmpty()) {
             binding.toolbar.setTitle(shopName);
@@ -83,10 +89,18 @@ public class ProductListActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
+        List<Product> rawList;
         if (shopId != null) {
-            productList = firestoreManager.getProductsByShop(shopId);
+            rawList = firestoreManager.getProductsByShop(shopId);
         } else {
-            productList = firestoreManager.getProducts();
+            rawList = firestoreManager.getProducts();
+        }
+
+        productList = new ArrayList<>();
+        for (Product p : rawList) {
+            if (p.isPublished()) {
+                productList.add(p);
+            }
         }
         productAdapter.setProducts(productList);
     }
