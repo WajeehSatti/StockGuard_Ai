@@ -6,7 +6,10 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
+import com.example.stockguard_ai.activities.customer.CustomerHomeActivity;
+import com.example.stockguard_ai.activities.shopkeeper.ShopkeeperDashboardActivity;
 import com.example.stockguard_ai.databinding.ActivitySplashBinding;
 import com.example.stockguard_ai.utils.Constants;
 import com.example.stockguard_ai.utils.SessionManager;
@@ -18,6 +21,9 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Force Light Mode app-wide so appearance doesn't depend on phone dark mode settings
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+
         super.onCreate(savedInstanceState);
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

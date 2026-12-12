@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1009804799987",
+    "project_id": "stockguard-ai-230ea",
+    "storage_bucket": "stockguard-ai-230ea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1009804799987:android:555dbb6d90e7bd9384ac86",
+        "android_client_info": {
+          "package_name": "com.example.stockguard_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5vIUjh3EMvu_n_TPugkXB6VXY6aL7BLQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
