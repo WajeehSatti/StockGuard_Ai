@@ -65,7 +65,7 @@ public class AiInsightsActivity extends AppCompatActivity {
                 binding.etMessage.setText("");
 
                 String shopId = sessionManager.getShopId();
-                String aiReply = geminiAssistant.askShopkeeperInsights(shopId);
+                String aiReply = geminiAssistant.askShopkeeperChat(shopId, query);
                 messageList.add(new ChatMessage(aiReply, false, System.currentTimeMillis()));
                 chatAdapter.notifyItemInserted(messageList.size() - 1);
                 binding.rvChat.scrollToPosition(messageList.size() - 1);
