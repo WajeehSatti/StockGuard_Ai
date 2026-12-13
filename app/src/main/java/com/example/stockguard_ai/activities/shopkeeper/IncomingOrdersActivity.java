@@ -94,6 +94,9 @@ public class IncomingOrdersActivity extends AppCompatActivity {
     private void loadOrders() {
         String shopId = sessionManager.getShopId();
         allOrders = firestoreManager.getOrdersByShop(shopId);
+        if (allOrders == null || allOrders.isEmpty()) {
+            allOrders = firestoreManager.getOrders();
+        }
         filterOrders();
     }
 

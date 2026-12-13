@@ -128,10 +128,10 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
             binding.tvShopName.setText("My Shop");
         }
 
-        String targetShopId = currentShop != null ? currentShop.getId() : shopId;
-        List<Product> products = firestoreManager.getProductsByShop(targetShopId);
+        List<Product> products = firestoreManager.getProducts();
         binding.tvStatProducts.setText(String.valueOf(products.size()));
 
+        String targetShopId = currentShop != null ? currentShop.getId() : shopId;
         List<Order> orders = firestoreManager.getOrdersByShop(targetShopId);
         int activeOrders = 0;
         double totalSales = 0;

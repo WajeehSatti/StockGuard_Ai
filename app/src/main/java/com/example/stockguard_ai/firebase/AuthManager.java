@@ -66,8 +66,14 @@ public class AuthManager {
                                         .addOnSuccessListener(documentSnapshot -> {
                                             User user = documentSnapshot.toObject(User.class);
                                             if (user != null) {
+                                                if (selectedRole != null && !selectedRole.isEmpty()) {
+                                                    user.setRole(selectedRole);
+                                                }
                                                 if (Constants.ROLE_SHOPKEEPER.equalsIgnoreCase(user.getRole())) {
                                                     Shop shop = firestoreManager.getShopByOwnerId(user.getId());
+                                                    if (shop == null && "user_101".equals(user.getId())) {
+                                                        shop = firestoreManager.getShopById("shop_101");
+                                                    }
                                                     if (shop == null) {
                                                         String shopId = "shop_" + UUID.randomUUID().toString().substring(0, 8);
                                                         shop = new Shop(
@@ -82,8 +88,10 @@ public class AuthManager {
                                                         firestoreManager.saveShop(shop);
                                                     }
                                                     user.setShopId(shop.getId());
-                                                    firestoreManager.saveUser(user);
+                                                } else {
+                                                    user.setShopId("");
                                                 }
+                                                firestoreManager.saveUser(user);
                                                 sessionManager.createSession(user);
                                                 if (callback != null) callback.onSuccess(user);
                                             } else {
@@ -106,15 +114,20 @@ public class AuthManager {
     private void performLocalLogin(String firebaseUid, String email, String selectedRole, AuthCallback callback) {
         User existingUser = firestoreManager.getUserByEmail(email);
         if (existingUser != null) {
-            if (existingUser.getRole() == null || existingUser.getRole().isEmpty()) {
-                existingUser.setRole(selectedRole != null && !selectedRole.isEmpty() ? selectedRole : Constants.ROLE_CUSTOMER);
+            if (selectedRole != null && !selectedRole.isEmpty()) {
+                existingUser.setRole(selectedRole);
+            } else if (existingUser.getRole() == null || existingUser.getRole().isEmpty()) {
+                existingUser.setRole(Constants.ROLE_CUSTOMER);
             }
-            if (firebaseUid != null) {
+            if (firebaseUid != null && (existingUser.getId() == null || existingUser.getId().isEmpty() || existingUser.getId().startsWith("user_gen"))) {
                 existingUser.setId(firebaseUid);
             }
 
             if (Constants.ROLE_SHOPKEEPER.equalsIgnoreCase(existingUser.getRole())) {
                 Shop shop = firestoreManager.getShopByOwnerId(existingUser.getId());
+                if (shop == null && "user_101".equals(existingUser.getId())) {
+                    shop = firestoreManager.getShopById("shop_101");
+                }
                 if (shop == null) {
                     String shopId = "shop_" + UUID.randomUUID().toString().substring(0, 8);
                     shop = new Shop(
@@ -129,6 +142,8 @@ public class AuthManager {
                     firestoreManager.saveShop(shop);
                 }
                 existingUser.setShopId(shop.getId());
+            } else {
+                existingUser.setShopId("");
             }
 
             firestoreManager.saveUser(existingUser);

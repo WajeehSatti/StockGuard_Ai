@@ -56,6 +56,14 @@ public class OrderDetailActivity extends AppCompatActivity {
 
         String formattedDate = DateFormat.format("MMM dd, yyyy HH:mm", new Date(currentOrder.getTimestamp())).toString();
         binding.tvDate.setText("Date: " + formattedDate);
+
+        if (currentOrder.getDeliveryAddress() != null && !currentOrder.getDeliveryAddress().isEmpty()) {
+            binding.tvDeliveryAddress.setText("Delivery & Contact Details:\n" + currentOrder.getDeliveryAddress());
+            binding.tvDeliveryAddress.setVisibility(View.VISIBLE);
+        } else {
+            binding.tvDeliveryAddress.setVisibility(View.GONE);
+        }
+
         binding.tvTotalAmount.setText(String.format(Locale.US, "PKR %.2f", currentOrder.getTotalAmount()));
 
         String status = currentOrder.getStatus() != null ? currentOrder.getStatus().toUpperCase() : "PENDING";

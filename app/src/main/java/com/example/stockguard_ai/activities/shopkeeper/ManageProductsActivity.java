@@ -21,7 +21,6 @@ public class ManageProductsActivity extends AppCompatActivity {
 
     private ActivityManageProductsBinding binding;
     private FirestoreManager firestoreManager;
-    private SessionManager sessionManager;
     private ProductAdapter productAdapter;
     private List<Product> productList;
 
@@ -32,7 +31,6 @@ public class ManageProductsActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         firestoreManager = FirestoreManager.getInstance(this);
-        sessionManager = new SessionManager(this);
 
         setupToolbar();
         setupRecyclerView();
@@ -92,8 +90,7 @@ public class ManageProductsActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
-        String shopId = sessionManager.getShopId();
-        productList = firestoreManager.getProductsByShop(shopId);
+        productList = firestoreManager.getProducts();
         productAdapter.setProducts(productList);
     }
 
