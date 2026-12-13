@@ -2,6 +2,7 @@ package com.example.stockguard_ai.activities.shopkeeper;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,6 +33,7 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.d("ROLE_NAV_DEBUG", "ShopkeeperDashboardActivity.onCreate. Session Role: " + SessionManager.getInstance(this).getUserRole() + ", User: " + SessionManager.getInstance(this).getUserName());
         binding = ActivityShopkeeperDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -74,6 +76,18 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
 
         binding.cardShopProfile.setOnClickListener(v -> {
             startActivity(new Intent(this, ShopProfileActivity.class));
+        });
+
+        binding.cardStatProducts.setOnClickListener(v -> {
+            startActivity(new Intent(this, ManageProductsActivity.class));
+        });
+
+        binding.cardStatOrders.setOnClickListener(v -> {
+            startActivity(new Intent(this, SalesAnalyticsActivity.class));
+        });
+
+        binding.cardStatSales.setOnClickListener(v -> {
+            startActivity(new Intent(this, SalesAnalyticsActivity.class));
         });
 
         binding.actionAi.setOnClickListener(v -> {
@@ -133,14 +147,19 @@ public class ShopkeeperDashboardActivity extends AppCompatActivity {
 
         String targetShopId = currentShop != null ? currentShop.getId() : shopId;
         List<Order> orders = firestoreManager.getOrdersByShop(targetShopId);
+        if (orders == null || orders.isEmpty()) {
+            orders = firestoreManager.getOrders();
+        }
+
         int activeOrders = 0;
         double totalSales = 0;
         for (Order o : orders) {
-            if ("PENDING".equals(o.getStatus()) || "ACCEPTED".equals(o.getStatus()) || "READY".equals(o.getStatus())) {
-                activeOrders++;
-            }
-            if ("COMPLETED".equals(o.getStatus())) {
+            String st = o.getStatus() != null ? o.getStatus().toUpperCase() : "PENDING";
+            if (!"CANCELLED".equals(st)) {
                 totalSales += o.getTotalAmount();
+            }
+            if ("PENDING".equals(st) || "ACCEPTED".equals(st) || "READY".equals(st)) {
+                activeOrders++;
             }
         }
 

@@ -43,6 +43,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".activities.ShopkeeperDashboardActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".activities.shopkeeper.ManageProductsActivity"
             android:exported="false" />
 
@@ -66,9 +70,17 @@
             android:name=".activities.shopkeeper.AiInsightsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".activities.shopkeeper.SalesAnalyticsActivity"
+            android:exported="false" />
+
         <!-- Customer Activities -->
         <activity
             android:name=".activities.customer.CustomerHomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.CustomerHomeActivity"
             android:exported="false" />
 
         <activity

@@ -48,6 +48,7 @@ public class AuthManager {
     }
 
     public void login(String email, String password, String selectedRole, AuthCallback callback) {
+        Log.d("ROLE_NAV_DEBUG", "AuthManager.login called. Email: " + email + ", SelectedRole: " + selectedRole);
         if (email == null || email.trim().isEmpty() || password == null || password.trim().isEmpty()) {
             if (callback != null) callback.onFailure("Email and password cannot be empty");
             return;
@@ -112,6 +113,7 @@ public class AuthManager {
     }
 
     private void performLocalLogin(String firebaseUid, String email, String selectedRole, AuthCallback callback) {
+        Log.d("ROLE_NAV_DEBUG", "AuthManager.performLocalLogin called. Email: " + email + ", SelectedRole: " + selectedRole);
         User existingUser = firestoreManager.getUserByEmail(email);
         if (existingUser != null) {
             if (selectedRole != null && !selectedRole.isEmpty()) {

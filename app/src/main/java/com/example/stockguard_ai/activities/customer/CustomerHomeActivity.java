@@ -2,6 +2,7 @@ package com.example.stockguard_ai.activities.customer;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,6 +34,7 @@ public class CustomerHomeActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.d("ROLE_NAV_DEBUG", "CustomerHomeActivity.onCreate. Session Role: " + SessionManager.getInstance(this).getUserRole() + ", User: " + SessionManager.getInstance(this).getUserName());
         binding = ActivityCustomerHomeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 

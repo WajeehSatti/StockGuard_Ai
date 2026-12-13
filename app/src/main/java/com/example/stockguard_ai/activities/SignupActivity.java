@@ -7,6 +7,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.stockguard_ai.activities.customer.CustomerHomeActivity;
+import com.example.stockguard_ai.activities.shopkeeper.ShopkeeperDashboardActivity;
 import com.example.stockguard_ai.databinding.ActivitySignupBinding;
 import com.example.stockguard_ai.firebase.AuthManager;
 import com.example.stockguard_ai.models.User;

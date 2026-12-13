@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -37,6 +38,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private void navigateToNextScreen() {
         SessionManager sessionManager = SessionManager.getInstance(this);
+        Log.d("ROLE_NAV_DEBUG", "SplashActivity.navigateToNextScreen. isLoggedIn: " + sessionManager.isLoggedIn() + ", Role: " + sessionManager.getUserRole());
         Intent intent;
 
         if (sessionManager.isLoggedIn()) {
