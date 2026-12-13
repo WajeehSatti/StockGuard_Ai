@@ -23,6 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SessionManager.getInstance(this).logout();
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -87,13 +88,17 @@ public class LoginActivity extends AppCompatActivity {
 
     private void navigateToDashboard(User user) {
         Intent intent;
-        String role = (user != null && user.getRole() != null) ? user.getRole() : getSelectedRole();
+        String role = getSelectedRole();
+        if (user != null) {
+            user.setRole(role);
+            sessionManager.createSession(user);
+        }
         if (Constants.ROLE_SHOPKEEPER.equalsIgnoreCase(role)) {
             intent = new Intent(LoginActivity.this, ShopkeeperDashboardActivity.class);
         } else {
             intent = new Intent(LoginActivity.this, CustomerHomeActivity.class);
         }
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(intent);
         finish();
     }

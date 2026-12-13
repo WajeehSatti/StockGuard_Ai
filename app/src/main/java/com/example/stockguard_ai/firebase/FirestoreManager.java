@@ -48,6 +48,7 @@ public class FirestoreManager {
 
         loadLocalShops();
         loadLocalProducts();
+        loadLocalOrders();
         seedSampleData();
 
         try {
@@ -365,6 +366,83 @@ public class FirestoreManager {
         }
     }
 
+    private void saveLocalOrders() {
+        try {
+            JSONArray arr = new JSONArray();
+            for (Order o : orders) {
+                JSONObject obj = new JSONObject();
+                obj.put("id", o.getId());
+                obj.put("customerId", o.getCustomerId());
+                obj.put("customerName", o.getCustomerName());
+                obj.put("shopId", o.getShopId());
+                obj.put("shopName", o.getShopName());
+                obj.put("totalAmount", o.getTotalAmount());
+                obj.put("status", o.getStatus());
+                obj.put("timestamp", o.getTimestamp());
+                obj.put("deliveryAddress", o.getDeliveryAddress());
+
+                JSONArray itemsArr = new JSONArray();
+                if (o.getItems() != null) {
+                    for (OrderItem item : o.getItems()) {
+                        JSONObject itemObj = new JSONObject();
+                        itemObj.put("productId", item.getProductId());
+                        itemObj.put("productName", item.getProductName());
+                        itemObj.put("quantity", item.getQuantity());
+                        itemObj.put("pricePerUnit", item.getPricePerUnit());
+                        itemsArr.put(itemObj);
+                    }
+                }
+                obj.put("items", itemsArr);
+                arr.put(obj);
+            }
+            appContext.getSharedPreferences("StockGuardLocal", Context.MODE_PRIVATE)
+                    .edit().putString("orders_json", arr.toString()).apply();
+        } catch (Exception e) {
+            Log.e(TAG, "Error saving local orders: " + e.getMessage());
+        }
+    }
+
+    private void loadLocalOrders() {
+        try {
+            String jsonStr = appContext.getSharedPreferences("StockGuardLocal", Context.MODE_PRIVATE)
+                    .getString("orders_json", null);
+            if (jsonStr != null) {
+                JSONArray arr = new JSONArray(jsonStr);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject obj = arr.getJSONObject(i);
+                    List<OrderItem> items = new ArrayList<>();
+                    JSONArray itemsArr = obj.optJSONArray("items");
+                    if (itemsArr != null) {
+                        for (int j = 0; j < itemsArr.length(); j++) {
+                            JSONObject itemObj = itemsArr.getJSONObject(j);
+                            items.add(new OrderItem(
+                                    itemObj.optString("productId"),
+                                    itemObj.optString("productName"),
+                                    itemObj.optInt("quantity"),
+                                    itemObj.optDouble("pricePerUnit")
+                            ));
+                        }
+                    }
+                    Order o = new Order(
+                            obj.optString("id"),
+                            obj.optString("customerId"),
+                            obj.optString("customerName"),
+                            obj.optString("shopId"),
+                            obj.optString("shopName"),
+                            obj.optDouble("totalAmount"),
+                            obj.optString("status", "PENDING"),
+                            obj.optLong("timestamp", System.currentTimeMillis()),
+                            items
+                    );
+                    o.setDeliveryAddress(obj.optString("deliveryAddress"));
+                    saveOrderMemoryOnly(o);
+                }
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error loading local orders: " + e.getMessage());
+        }
+    }
+
     // --- Shops ---
     public List<Shop> getShops() {
         return new ArrayList<>(shops);
@@ -496,6 +574,7 @@ public class FirestoreManager {
     public void saveOrder(Order order) {
         if (order == null) return;
         saveOrderMemoryOnly(order);
+        saveLocalOrders();
         if (db != null) {
             db.collection("orders").document(order.getId()).set(order)
                     .addOnFailureListener(e -> Log.e(TAG, "Error saving order to Firestore: " + e.getMessage()));
@@ -509,6 +588,7 @@ public class FirestoreManager {
         Order o = getOrderById(orderId);
         if (o != null) {
             o.setStatus(status);
+            saveLocalOrders();
             if (db != null) {
                 db.collection("orders").document(orderId).update("status", status)
                         .addOnFailureListener(e -> Log.e(TAG, "Error updating order status in Firestore: " + e.getMessage()));

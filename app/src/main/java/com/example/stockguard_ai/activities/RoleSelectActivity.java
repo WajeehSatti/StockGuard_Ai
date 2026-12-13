@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.stockguard_ai.databinding.ActivityRoleSelectBinding;
 import com.example.stockguard_ai.utils.Constants;
+import com.example.stockguard_ai.utils.SessionManager;
 
 public class RoleSelectActivity extends AppCompatActivity {
 
@@ -17,6 +18,7 @@ public class RoleSelectActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SessionManager.getInstance(this).logout();
         binding = ActivityRoleSelectBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 

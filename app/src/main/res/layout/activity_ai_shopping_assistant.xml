@@ -71,7 +71,7 @@
             android:id="@+id/btnSend"
             android:layout_width="56dp"
             android:layout_height="56dp"
-            android:background="@drawable/bg_user_bubble"
+            android:background="@drawable/bg_gradient_user_bubble"
             android:src="@drawable/ic_send"
             app:tint="@color/white"
             android:contentDescription="Send Message" />
