@@ -79,6 +79,10 @@ public class CustomerHomeActivity extends AppCompatActivity {
             startActivity(new Intent(this, AiShoppingAssistantActivity.class));
         });
 
+        binding.cardPromo.setOnClickListener(v -> {
+            startActivity(new Intent(this, AiShoppingAssistantActivity.class));
+        });
+
         shopAdapter = new ShopAdapter();
         shopAdapter.setOnShopClickListener(shop -> {
             Intent intent = new Intent(this, ProductListActivity.class);

@@ -16,6 +16,7 @@ public class GeminiAssistant {
     private static GeminiAssistant instance;
     private final FirestoreManager firestoreManager;
     private final FirestoreTools firestoreTools;
+    private final TFLiteChatbotManager tfliteChatbotManager;
     private final Handler mainHandler;
 
     public interface AiCallback {
@@ -26,6 +27,7 @@ public class GeminiAssistant {
     public GeminiAssistant(Context context) {
         this.firestoreManager = FirestoreManager.getInstance(context);
         this.firestoreTools = new FirestoreTools(context);
+        this.tfliteChatbotManager = TFLiteChatbotManager.getInstance(context);
         this.mainHandler = new Handler(Looper.getMainLooper());
     }
 
@@ -144,6 +146,10 @@ public class GeminiAssistant {
     public String askCustomerShoppingAssistant(String query) {
         if (query == null || query.trim().isEmpty()) {
             return "🤖 Hello! I am your StockGuard AI Shopping Assistant. Ask me to find products, check prices, low stock alerts, or order statuses!";
+        }
+
+        if (tfliteChatbotManager != null && tfliteChatbotManager.isInitialized()) {
+            return tfliteChatbotManager.classifyAndRespond(query);
         }
 
         String qLower = query.toLowerCase().trim();
